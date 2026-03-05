@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# String Sorter Webhook API
 
-## Getting Started
+A Next.js + TypeScript + Tailwind CSS app with a POST API endpoint that sorts string characters alphabetically.
 
-First, run the development server:
+## Tech Stack
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## API Endpoint
+
+**POST** `/api/sort-string`
+
+### Request
+```json
+{ "data": "example" }
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Response
+```json
+{ "word": ["a", "e", "e", "l", "m", "p", "x"] }
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup & Run Locally
 
-## Learn More
+```bash
+# 1. Install dependencies
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+# 2. Start dev server
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Visit `http://localhost:3000`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Test the API directly:**
+```bash
+curl -X POST http://localhost:3000/api/sort-string \
+  -H "Content-Type: application/json" \
+  -d '{"data": "example"}'
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+# Option 1 - Vercel CLI
+npm i -g vercel
+vercel
+
+# Option 2 - Push to GitHub, import on vercel.com
+```
+
+Your live endpoint: `https://your-app.vercel.app/api/sort-string`
+
+---
+
+## Validate Your Endpoint
+
+```
+https://yhxzjyykdsfkdrmdxgho.supabase.co/functions/v1/application-task
+  ?url=https://your-app.vercel.app/api/sort-string
+  &email=your@email.com
+```
+
+Or use the built-in validation form on the homepage.
+
+---
+
+## Project Structure
+
+```
+src/
+  app/
+    api/
+      sort-string/
+        route.ts     ← POST webhook endpoint
+    page.tsx         ← Frontend (live tester + validator)
+    layout.tsx
+    globals.css
+tailwind.config.ts
+tsconfig.json
+```
